@@ -96,7 +96,7 @@ data_CHB_ES <- data_CHB_ES %>%
          graft_cumulated_age, d_age_rec_donneur, age_cumule_greffon_70_aa, age_cumule_greffon_80_aa, age_cumule_greffon_90_aa, 
          age_cumule_greffon_100_aa, cause_s_deces_receveur, etat_du_donneur, don_gender, don_hgt_cm, don_wgt_kg,
          don_cod, abo_donneur, recipient_age_group, don_age, donor_age_group, graft_surv_days, tfl_graft_status_y, graft_failure,
-         biopsy_dt, biopsy_number, subnormal, steatosis, steatose_q, fibrosis, cirrhosis, ductopenia, ducto_count, 
+         biopsy_dt, biopsy_number, subnormal, steatosis, steatose_q, fibrose, fibrosis, cirrhosis, ductopenia, ducto_count, 
          endothelitis, steatofibrosis, hnr, mvo, hep_art_thrombosis, normal_liver_function, rejection, chronic_rejection, 
          acute_rejection, auto_immune, chronic_hepatitis, lobular_hepatitis, vhe, biliary_obstacle, sinusoide_atteinte, 
          banff)
@@ -166,6 +166,19 @@ patient_data <- data_CHB_ES %>%
   distinct(tx_id, .keep_all = TRUE)
 
 biopsy_data  <- data_CHB_ES %>%
+  select(-nom, -prenom, -rec_gender, -rec_birth_dt, -abo_receveur,
+         -rec_age_at_tx, -rec_tx_dt, -mult_tx, -type_greffe_mutiple,
+         -rec_hgt_cm, -rec_wgt_kg, -bmi, -tfl_lastupdate,
+         -survie_greffon_annee, -survie_greffon_1_annee, -survie_greffon_3_annee,
+         -survie_greffon_5_annee, -survie_greffon_10_annee, -survie_greffon_15_annee,
+         -survie_greffon_20_annee, -survie_greffon_25_annee, -survie_greffon_30_annee_27,
+         -age_donneur_au_prelevement, -graft_cumulated_age, -d_age_rec_donneur,
+         -age_cumule_greffon_70_aa, -age_cumule_greffon_80_aa,
+         -age_cumule_greffon_90_aa, -age_cumule_greffon_100_aa,
+         -cause_s_deces_receveur, -etat_du_donneur, -don_gender,
+         -don_hgt_cm, -don_wgt_kg, -don_cod, -abo_donneur,
+         -recipient_age_group, -don_age, -donor_age_group,
+         -graft_surv_days, -tfl_graft_status_y, -graft_failure) %>%
   arrange(tx_id, biopsy_dt) %>% 
   group_by(tx_id) %>%
   mutate(biopsy_number = row_number()) %>%
